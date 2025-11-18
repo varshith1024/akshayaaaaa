@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Akshaya! ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1f36;
+            --secondary: #2d3748;
+            --accent: #d4af37;
+            --accent-light: #f7e7b2;
+            --light: #f8f9fa;
+            --text: #2d3748;
+            --text-light: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--light);
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeInFromTop 0.8s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        @keyframes fadeInFromTop {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Welcome Page as Letter with Tape */
+        .welcome-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+        }
+        
+        .letter-envelope {
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            max-width: 600px;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+        
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 30px;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(212, 175, 55, 0.5);
+        }
+        
+        .tape:hover {
+            background: rgba(212, 175, 55, 0.5);
+            transform: translateX(-50%) scale(1.1);
+        }
+        
+        .tape::after {
+            content: "Tap me";
+            color: var(--accent-light);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .welcome-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--accent);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--accent-light);
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        
+        .birthday-person {
+            font-size: 2rem;
+            color: var(--light);
+            font-weight: 400;
+            margin: 30px 0;
+            padding: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .btn-premium {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-premium:hover {
+            background-color: rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        /* Letter Page Styles */
+        .letter-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .letter {
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            max-width: 700px;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .letter::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent), transparent, var(--accent));
+            z-index: -1;
+            border-radius: 7px;
+        }
+        
+        .letter-title {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .letter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 1px;
+            background: var(--accent);
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--light);
+            font-weight: 300;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            margin-top: 40px;
+        }
+        
+        /* Cake Page Styles */
+        .cake-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background: linear-gradient(145deg, #1a202c, #2d3748);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cake-title {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .cake {
+            position: relative;
+            width: 300px;
+            height: 220px;
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+        
+        .cake-base {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, #2d3748, #4a5568);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .cake-top {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 60px;
+            background: linear-gradient(to bottom, #4a5568, #2d3748);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .candle {
+            position: absolute;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to bottom, #e2e8f0, #cbd5e0);
+            border-radius: 4px;
+        }
+        
+        .flame {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--accent-light), var(--accent));
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.8s infinite alternate;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--accent);
+            z-index: 15;
+        }
+        
+        .flame::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+        
+        .celebration-message {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-top: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 10;
+        }
+        
+        .instruction {
+            color: var(--text-light);
+            margin-top: 20px;
+            font-style: italic;
+            z-index: 10;
+        }
+
+        /* Custom Messages Styles */
+        .custom-messages {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 500px;
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .message-item {
+            font-size: 1.1rem;
+            color: var(--light);
+            font-weight: 300;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .message-item i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        /* Celebration Elements */
+        .celebration-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .balloon {
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -100px;
+            animation: balloonRise 8s linear forwards;
+        }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .ribbon {
+            width: 4px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+            position: absolute;
+            top: -100px;
+            animation: ribbonFall 6s linear forwards;
+        }
+        
+        .food-emoji {
+            font-size: 2rem;
+            position: absolute;
+            top: -50px;
+            animation: foodFall 5s linear forwards;
+        }
+        
+        .confetti {
+            width: 12px;
+            height: 12px;
+            position: absolute;
+            top: -20px;
+            animation: confettiFall 4s linear forwards;
+        }
+        
+        /* Animations */
+        @keyframes fadeInFromTop {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            50% { transform: translateX(-50%) scale(1.05); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+        }
+        
+        @keyframes balloonRise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes ribbonFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes foodFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .birthday-person {
+                font-size: 1.5rem;
+            }
+            
+            .letter-envelope {
+                padding: 40px 20px;
+            }
+            
+            .letter {
+                padding: 30px 20px;
+            }
+            
+            .letter-title {
+                font-size: 1.8rem;
+            }
+            
+            .cake-title {
+                font-size: 2rem;
+            }
+            
+            .cake {
+                width: 250px;
+            }
+
+            .custom-messages {
+                margin: 20px;
+                padding: 15px;
+            }
+            
+            .btn-premium {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .celebration-message {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .letter-envelope {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Page as Letter with Tape -->
+    <div id="welcome-page" class="page active">
+        <div class="welcome-container">
+            <div class="letter-envelope">
+                <div class="tape" onclick="showPage('letter-page')"></div>
+                <h1 class="welcome-title">HAPPY BIRTHDAY AKSHAYA ❤️</h1>
+                <p class="welcome-subtitle">A special message is waiting for you</p>
+                <div class="birthday-person">Akshaya❤️</div>
+                <p class="welcome-subtitle">Tap the tape above to open your special birthday message</p>
+                <button class="btn-premium" onclick="showPage('letter-page')">
+                    <i class="fas fa-envelope me-2"></i> Open Message
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Letter Page -->
+    <div id="letter-page" class="page">
+        <div class="letter-container">
+            <div class="letter">
+                <h2 class="letter-title">To My Dearest Akshaya,</h2>
+                <div class="letter-content">
+                    <p>It all started with "hello c2" and "hello b5" - those simple greetings that began this incredible journey with the most amazing person I've ever known.</p>
+                    
+                    <p>You are so different from anyone else I've ever met. Your uniqueness shines through in everything you do, and I feel incredibly lucky to have you in my life. There's no one who could ever replace you - you're truly one of a kind.</p>
+                    
+                    <p>Since you came into my life, I've noticed so many positive changes. You've brought light where there was darkness, hope where there was doubt, and joy where there was none. The way you spread happiness to everyone around you is truly remarkable.</p>
+                    
+                    <p>You are so much more than a friend to me. You're my confidant, my inspiration, my safe place, and my greatest blessing. Every day with you feels like a gift, and I cherish every moment we share.Always keep smiling! 😊 Make golu molu pride 😊🫣</p>
+                    
+                    <p>On your special day, I want you to know how deeply you're loved and appreciated. May this birthday bring you as much happiness as you've brought into my life.</p>
+                </div>
+                <div class="letter-signature">
+                    <p>With all my love,</p>
+                    <p>Forever grateful for you</p>
+                </div>
+                <button class="btn-premium mt-4" onclick="showPage('cake-page')">
+                    <i class="fas fa-cake-candles me-2"></i> Make a Wish
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cake Page -->
+    <div id="cake-page" class="page">
+        <div class="cake-container">
+            <h2 class="cake-title">Make Your Wish</h2>
+            <div class="cake">
+                <div class="cake-base"></div>
+                <div class="cake-top"></div>
+                <div class="candle"></div>
+                <div class="flame" onclick="blowCandle()"></div>
+            </div>
+            <p class="instruction">Click the flame to blow out the candle</p>
+            <div id="celebration-message" class="celebration-message">
+                Happy Birthday Akshayaaaaaaaa❤️❤️❤️ May all your wishes come true.
+            </div>
+            
+            <!-- Custom messages -->
+            <!-- <div class="custom-messages mt-4 text-align:center">
+                <div class="message-item">
+                    <i class="fas fa-smile"></i>
+                    Always keep smiling! 😊
+                </div>
+                <div class="message-item">
+                    <i class="fas fa-heart"></i>
+                    Make golu molu pride 😊🫣
+                </div> -->
+                <div class="message-item">
+                    <!-- <i class="fas fa-utensils"></i> -->
+                    Eat everything you love: pizzooooo 🍕, biriyanii 🍛, momos 🥟, cakeeee 🎂, ice cream 🍦
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to show specific page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // Blow out the candle and start celebration
+        function blowCandle() {
+            const flame = document.querySelector('.flame');
+            const celebrationMessage = document.getElementById('celebration-message');
+            
+            // Add blow out animation
+            flame.style.animation = 'none';
+            flame.style.transform = 'translateX(-50%) scale(0)';
+            flame.style.opacity = '0';
+            flame.style.transition = 'all 0.5s ease';
+            
+            // Show celebration message (without glow effect)
+            setTimeout(() => {
+                celebrationMessage.style.opacity = '1';
+            }, 500);
+            
+            // Create celebration effects
+            createBalloons();
+            createRibbons();
+            createFoodEmojis();
+            createConfetti();
+        }
+        
+        // Create balloons
+        function createBalloons() {
+            const container = document.getElementById('cake-page');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'celebration-element balloon';
+                balloon.style.left = `${Math.random() * 100}%`;
+                balloon.style.animationDelay = `${Math.random() * 2}s`;
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(balloon);
+            }
+        }
+        
+        // Create ribbons
+        function createRibbons() {
+            const container = document.getElementById('cake-page');
+            const colors = ['#d4af37', '#f7e7b2', '#e2e8f0', '#cbd5e0'];
+            
+            for (let i = 0; i < 20; i++) {
+                const ribbon = document.createElement('div');
+                ribbon.className = 'celebration-element ribbon';
+                ribbon.style.left = `${Math.random() * 100}%`;
+                ribbon.style.animationDelay = `${Math.random() * 1}s`;
+                ribbon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(ribbon);
+            }
+        }
+        
+        // Create food emojis
+        function createFoodEmojis() {
+            const container = document.getElementById('cake-page');
+            const foods = ['🍕', '🍔', '🍟', '🌭', '🍦', '🎂', '🍰', '🧁', '🍫', '🍭', '🍩', '🍪'];
+            
+            for (let i = 0; i < 25; i++) {
+                const food = document.createElement('div');
+                food.className = 'celebration-element food-emoji';
+                food.style.left = `${Math.random() * 100}%`;
+                food.style.animationDelay = `${Math.random() * 1.5}s`;
+                food.textContent = foods[Math.floor(Math.random() * foods.length)];
+                container.appendChild(food);
+            }
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const container = document.getElementById('cake-page');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#feca57', '#ff9ff3', '#54a0ff'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'celebration-element confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
